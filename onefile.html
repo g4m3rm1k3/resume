@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael J.T. McLean - Portfolio</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117;
+            color: #c9d1d9;
+        }
+        #three-canvas {
+            touch-action: none;
+        }
+        .section {
+            background-color: #161b22;
+            padding: 2.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .glow-text {
+            text-shadow: 0 0 5px #38bdf8, 0 0 10px #38bdf8, 0 0 15px #38bdf8;
+        }
+        .d3-tooltip {
+            position: absolute;
+            background: rgba(45, 55, 72, 0.9);
+            border: 1px solid #4a5568;
+            border-radius: 0.5rem;
+            padding: 0.5rem 1rem;
+            color: #c9d1d9;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.2s;
+            white-space: pre-wrap;
+        }
+    </style>
+    <!-- three.js & d3.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body class="p-6">
+
+    <!-- Header & Objective -->
+    <header class="flex flex-col md:flex-row items-center justify-between section mb-8">
+        <div class="flex-1 text-center md:text-left">
+            <h1 class="text-4xl md:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-sky-600 mb-2">Michael J.T. McLean</h1>
+            <p class="text-lg md:text-xl text-gray-400">Software Developer | CNC Programmer</p>
+            <div class="mt-4 text-sm text-gray-500">
+                <p>97 Kings Hwy, Middleton, NH 03887</p>
+                <p>Phone: 603-515-6286 | Email: <a href="mailto:mcleanmichael7@gmail.com" class="hover:underline text-cyan-400">mcleanmichael7@gmail.com</a></p>
+                <p>LinkedIn: <a href="https://www.linkedin.com/in/michael-j-t-mclean" target="_blank" class="hover:underline text-cyan-400">Michael J.T. McLean</a></p>
+            </div>
+        </div>
+        <div class="flex-1 mt-6 md:mt-0 md:ml-8">
+            <h2 class="text-2xl font-semibold mb-2 text-cyan-400">Objective</h2>
+            <p class="text-gray-300">
+                To leverage my background in computer science and hands-on programming experience to contribute effectively as a software developer, while continuously enhancing my skills and driving innovation.
+            </p>
+        </div>
+    </header>
+
+    <main class="container grid grid-cols-1 lg:grid-cols-2 gap-8">
+        
+        <!-- Skills Section with Three.js -->
+        <section class="section">
+            <h2 class="text-3xl font-semibold mb-4 text-cyan-400">Skills</h2>
+            <p class="mb-4 text-gray-300">Click and drag to rotate the globe. Hover over a skill to see more information.</p>
+            <div id="three-container" class="w-full h-96 relative rounded-lg overflow-hidden bg-gray-800">
+                <canvas id="three-canvas" class="w-full h-full"></canvas>
+            </div>
+        </section>
+
+        <!-- Experience Section with D3.js -->
+        <section class="section">
+            <h2 class="text-3xl font-semibold mb-4 text-cyan-400">Experience Timeline</h2>
+            <div id="d3-container" class="w-full h-96 overflow-auto">
+                <!-- D3.js chart will be rendered here -->
+            </div>
+            <div class="d3-tooltip" id="d3-tooltip"></div>
+        </section>
+
+        <!-- Education & Certifications -->
+        <section class="section lg:col-span-2">
+            <h2 class="text-3xl font-semibold mb-4 text-cyan-400">Education & Certifications</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-200">Education</h3>
+                    <ul class="list-disc list-inside mt-2 text-gray-300 space-y-2">
+                        <li>
+                            <p><strong>Southern New Hampshire University, Manchester, NH</strong></p>
+                            <p>Bachelor of Computer Science (2024 - Present)</p>
+                            <p class="text-sm text-gray-400">Relevant coursework: Data Structures, Algorithms, Software Engineering, Web Development, Databases.</p>
+                        </li>
+                        <li>
+                            <p><strong>NHTI, Concord, NH</strong></p>
+                            <p>Manufacturing/Mechanical Engineering and Computer Engineering (2009 - 2012)</p>
+                            <p class="text-sm text-gray-400">Honors student invited to join Phi Theta Kappa.</p>
+                        </li>
+                        <li>
+                            <p><strong>Lynn Vocational and Technical Institute, Lynn, MA</strong></p>
+                            <p>Graphic Arts (1994 - 1998)</p>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-semibold text-gray-200">Certifications</h3>
+                    <ul class="list-disc list-inside mt-2 text-gray-300 space-y-2">
+                        <li>Meta Python Programming, Coursera/Meta</li>
+                        <li>Introduction to Back-End Development, Coursera/Meta</li>
+                        <li>Introduction to Front-End Development, Coursera/Meta</li>
+                        <li>Programming with Javascript, Coursera/Meta</li>
+                        <li>Version Control, Coursera/Meta</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section class="section lg:col-span-2">
+            <h2 class="text-3xl font-semibold mb-4 text-cyan-400">Projects</h2>
+            <div class="space-y-4 text-gray-300">
+                <div class="p-4 border border-gray-700 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-200">Factory App</h3>
+                    <p class="mt-1">Developed a manufacturing interactive interface that displays a 3D model in the browser and maps operations to features by changing model face color.</p>
+                    <p class="mt-2 text-sm text-gray-400"><strong>Technologies Used:</strong> Javascript (ThreeJS/React), Python (FastAPI), SQLite</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // THREE.JS SCENE SETUP
+            const canvas = document.getElementById('three-canvas');
+            const container = document.getElementById('three-container');
+            const scene = new THREE.Scene();
+            const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+            const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+            renderer.setSize(container.clientWidth, container.clientHeight);
+
+            // Resize handling
+            window.addEventListener('resize', () => {
+                const newWidth = container.clientWidth;
+                const newHeight = container.clientHeight;
+                camera.aspect = newWidth / newHeight;
+                camera.updateProjectionMatrix();
+                renderer.setSize(newWidth, newHeight);
+            });
+
+            // Lighting
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+            scene.add(ambientLight);
+            const directionalLight = new THREE.DirectionalLight(0xffffff, 0.5);
+            directionalLight.position.set(5, 5, 5);
+            scene.add(directionalLight);
+
+            // Sphere representing the "core" of skills
+            const geometry = new THREE.SphereGeometry(2, 32, 32);
+            const material = new THREE.MeshPhongMaterial({
+                color: 0x00aaff,
+                emissive: 0x00aaff,
+                emissiveIntensity: 0.2,
+                shininess: 100,
+                specular: 0x00ffaa,
+            });
+            const sphere = new THREE.Mesh(geometry, material);
+            scene.add(sphere);
+
+            // Skill data with positions
+            const skills = [
+                { name: 'Python', position: new THREE.Vector3(3.5, 0, 0), detail: 'Strong experience with Python for scripting and development.' },
+                { name: 'Java', position: new THREE.Vector3(-3.5, 0, 0), detail: 'Proficient in Java for object-oriented programming.' },
+                { name: 'JavaScript', position: new THREE.Vector3(0, 3.5, 0), detail: 'Expertise in modern JavaScript for web development.' },
+                { name: 'C++', position: new THREE.Vector3(0, -3.5, 0), detail: 'Experience with C++ for performance-critical applications.' },
+                { name: 'Web Dev', position: new THREE.Vector3(0, 0, 3.5), detail: 'Solid foundation in HTML, CSS, and frameworks.' },
+                { name: 'Git/GitHub', position: new THREE.Vector3(0, 0, -3.5), detail: 'Experienced with version control using Git and GitHub.' },
+                { name: 'OOP', position: new THREE.Vector3(2.5, 2.5, 2.5), detail: 'Deep understanding of Object-Oriented Programming principles.' },
+                { name: 'SQL', position: new THREE.Vector3(-2.5, -2.5, -2.5), detail: 'Skilled in database management and SQL.' },
+                { name: 'Three.js', position: new THREE.Vector3(2.5, -2.5, 2.5), detail: 'Project experience with 3D visualization using Three.js.' },
+                { name: 'D3.js', position: new THREE.Vector3(-2.5, 2.5, -2.5), detail: 'Experience creating data visualizations with D3.js.' }
+            ];
+
+            const skillMeshes = [];
+            skills.forEach(skill => {
+                const skillGeo = new THREE.SphereGeometry(0.3, 16, 16);
+                const skillMat = new THREE.MeshPhongMaterial({ color: 0x38bdf8 });
+                const skillMesh = new THREE.Mesh(skillGeo, skillMat);
+                skillMesh.position.copy(skill.position);
+                skillMesh.userData = { skill: skill }; // Store skill data
+                scene.add(skillMesh);
+                skillMeshes.push(skillMesh);
+
+                // Add connections to the central sphere
+                const lineMat = new THREE.LineBasicMaterial({ color: 0x38bdf8 });
+                const points = [skill.position, new THREE.Vector3(0, 0, 0)];
+                const lineGeo = new THREE.BufferGeometry().setFromPoints(points);
+                const line = new THREE.Line(lineGeo, lineMat);
+                scene.add(line);
+            });
+
+            camera.position.z = 6;
+
+            // Mouse interaction
+            let isDragging = false;
+            let previousMousePosition = {
+                x: 0,
+                y: 0
+            };
+
+            function onMouseMove(event) {
+                if (!isDragging) return;
+                const deltaMove = {
+                    x: event.offsetX - previousMousePosition.x,
+                    y: event.offsetY - previousMousePosition.y
+                };
+                const rotationSpeed = 0.005;
+                scene.rotation.y += deltaMove.x * rotationSpeed;
+                scene.rotation.x += deltaMove.y * rotationSpeed;
+                previousMousePosition = {
+                    x: event.offsetX,
+                    y: event.offsetY
+                };
+            }
+
+            canvas.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = {
+                    x: e.offsetX,
+                    y: e.offsetY
+                };
+            });
+            canvas.addEventListener('mouseup', () => {
+                isDragging = false;
+            });
+            canvas.addEventListener('mousemove', onMouseMove);
+
+            // Animation loop
+            const animate = function () {
+                requestAnimationFrame(animate);
+                if (!isDragging) {
+                    scene.rotation.y += 0.001; // Auto-rotation
+                }
+                renderer.render(scene, camera);
+            };
+
+            animate();
+
+            // D3.JS TIMELINE SETUP
+            const data = [
+                { company: "Sig Sauer", role: "CNC Programmer 3", start: new Date("2014-10-01"), end: new Date() },
+                { company: "Seabrook International", role: "CNC Setup/Operator", start: new Date("2013-06-01"), end: new Date("2014-06-01") },
+                { company: "Parker Hannifin", role: "CNC Setup Operator A", start: new Date("2012-04-01"), end: new Date("2013-06-01") },
+                { company: "Seabrook International", role: "CNC Setup/Operator", start: new Date("2011-05-01"), end: new Date("2012-04-01") },
+                { company: "Thompson Center Arms", role: "Lead CNC Setup", start: new Date("2004-10-01"), end: new Date("2011-05-01") }
+            ];
+
+            const margin = { top: 20, right: 30, bottom: 40, left: 100 };
+            const d3Container = d3.select("#d3-container");
+            const width = d3Container.node().clientWidth - margin.left - margin.right;
+            const height = d3Container.node().clientHeight - margin.top - margin.bottom;
+
+            const svg = d3Container.append("svg")
+                .attr("width", width + margin.left + margin.right)
+                .attr("height", height + margin.top + margin.bottom)
+                .append("g")
+                .attr("transform", `translate(${margin.left},${margin.top})`);
+
+            const tooltip = d3.select("#d3-tooltip");
+
+            const xScale = d3.scaleTime()
+                .domain([d3.min(data, d => d.start), d3.max(data, d => d.end)])
+                .range([0, width]);
+
+            const yScale = d3.scaleBand()
+                .domain(data.map(d => d.company))
+                .range([0, height])
+                .padding(0.4);
+
+            const colorScale = d3.scaleOrdinal(d3.schemeCategory10);
+
+            // Add the bars
+            svg.selectAll(".bar")
+                .data(data)
+                .enter().append("rect")
+                .attr("class", "bar")
+                .attr("x", d => xScale(d.start))
+                .attr("y", d => yScale(d.company))
+                .attr("width", d => xScale(d.end) - xScale(d.start))
+                .attr("height", yScale.bandwidth())
+                .attr("fill", d => colorScale(d.company))
+                .attr("rx", 5) // Rounded corners
+                .attr("ry", 5)
+                .on("mouseover", (event, d) => {
+                    tooltip.style("opacity", 1)
+                        .html(`<strong>${d.role}</strong><br/>${d.company}<br/>${d.start.getFullYear()} - ${d.end.getFullYear() || 'Present'}`);
+                })
+                .on("mousemove", (event) => {
+                    tooltip.style("left", `${event.pageX + 10}px`)
+                        .style("top", `${event.pageY - 20}px`);
+                })
+                .on("mouseout", () => {
+                    tooltip.style("opacity", 0);
+                });
+
+            // Add company labels
+            svg.selectAll(".label")
+                .data(data)
+                .enter().append("text")
+                .attr("class", "label")
+                .attr("x", -10)
+                .attr("y", d => yScale(d.company) + yScale.bandwidth() / 2)
+                .attr("dy", "0.35em")
+                .attr("text-anchor", "end")
+                .attr("fill", "#c9d1d9")
+                .text(d => d.company);
+
+            // Add x-axis
+            svg.append("g")
+                .attr("transform", `translate(0, ${height})`)
+                .attr("class", "text-gray-400")
+                .call(d3.axisBottom(xScale).tickFormat(d3.timeFormat("%Y")));
+
+        });
+    </script>
+</body>
+</html>
